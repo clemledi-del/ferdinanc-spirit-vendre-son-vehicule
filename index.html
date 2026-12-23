@@ -25,7 +25,7 @@
 
   <script>document.documentElement.classList.add("js");</script>
   <script src="js/config.js?v=8" defer></script>
-  <script src="js/main.js?v=11" defer></script>
+  <script src="js/main.js?v=12" defer></script>
 </head>
 <body>
 
@@ -149,6 +149,26 @@
                     <input id="mileage" name="kilometrage" type="text" inputmode="numeric" placeholder="68 000" required>
                     <span aria-hidden="true">km</span>
                   </div>
+                </div>
+                <div class="field">
+                  <label for="asking-price">Prix souhaité <span class="req" aria-hidden="true">*</span></label>
+                  <div class="input-suffix"><input id="asking-price" name="prix_souhaite" type="number" inputmode="decimal" min="1" step="0.01" placeholder="65 000" required><span aria-hidden="true">€</span></div>
+                </div>
+                <div class="field">
+                  <label for="gearbox">Boîte de vitesses <span class="req" aria-hidden="true">*</span></label>
+                  <div class="select"><select id="gearbox" name="boite_vitesses" required><option value="">Sélectionnez</option><option value="Manuelle">Manuelle</option><option value="Automatique">Automatique</option></select></div>
+                </div>
+                <div class="field">
+                  <label for="body-style">Carrosserie <span class="req" aria-hidden="true">*</span></label>
+                  <div class="select"><select id="body-style" name="carrosserie" required><option value="">Sélectionnez</option><option value="Coupé">Coupé</option><option value="Cabriolet">Cabriolet</option><option value="Targa">Targa</option></select></div>
+                </div>
+                <div class="field span-2">
+                  <label for="vehicle-condition">État général du véhicule <span class="opt">(facultatif)</span></label>
+                  <input id="vehicle-condition" name="etat_general" type="text" maxlength="2000" placeholder="État de la carrosserie, de l’intérieur, points à signaler…">
+                </div>
+                <div class="field span-2">
+                  <label for="service-history">Historique d'entretien <span class="opt">(facultatif)</span></label>
+                  <input id="service-history" name="historique_entretien" type="text" maxlength="2000" placeholder="Carnet, factures, derniers entretiens…">
                 </div>
               </div>
 
