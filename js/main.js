@@ -102,6 +102,9 @@
   var validators = {
     annee: function (v) { var y = parseInt(v, 10), max = new Date().getFullYear() + 1; return /^\d{4}$/.test(v) && y >= 1950 && y <= max ? "" : MSG.year; },
     kilometrage: function (v) { var n = parseInt(v.replace(/\s/g, ""), 10); return !isNaN(n) && n >= 0 && n < 2000000 ? "" : MSG.mileage; },
+    prix_souhaite: function (v) { var n = Number(v); return Number.isFinite(n) && n > 0 && /^\d+(?:[.]\d{1,2})?$/.test(v) ? "" : "Indiquez un prix souhaité valide en euros."; },
+    boite_vitesses: function (v) { return ["Manuelle", "Automatique"].indexOf(v) !== -1 ? "" : MSG.required; },
+    carrosserie: function (v) { return ["Coupé", "Cabriolet", "Targa"].indexOf(v) !== -1 ? "" : MSG.required; },
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : MSG.email; },
     telephone: function (v) { var d = v.replace(/[\s.\-()]/g, ""); return /^(\+33|0033|0)[1-9]\d{8}$/.test(d) || /^\+\d{8,15}$/.test(d) ? "" : MSG.phone; },
     code_postal: function (v) { return /^\d{5}$/.test(v) ? "" : MSG.zip; }
